@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Commerce - Personalized Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .user-info {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .segment-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .analytics-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .segment-new { background: #e3f2fd; color: #1976d2; }
+        .segment-returning { background: #f3e5f5; color: #7b1fa2; }
+        .segment-vip { background: #fff3e0; color: #f57c00; }
+        .segment-enterprise { background: #e8f5e8; color: #388e3c; }
+
+        .hidden { display: none; }
+
+        .simulator-controls {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        select, input {
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            min-width: 120px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="simulator-controls">
+            <h3>🎛️ Customer Segmentation Simulator</h3>
+            <div class="control-group">
+                <label>Customer Type:</label>
+                <select id="customerType">
+                    <option value="new">New Visitor</option>
+                    <option value="returning">Returning Customer</option>
+                    <option value="vip">VIP Customer</option>
+                    <option value="enterprise">Enterprise Client</option>
+                </select>
+                <button class="cta-button" onclick="updateSegmentation()">Apply Segmentation</button>
+            </div>
+            <div class="control-group">
+                <label>Page Views:</label>
+                <input type="number" id="pageViews" value="1" min="1" max="100">
+                <label>Time on Site:</label>
+                <input type="number" id="timeOnSite" value="30" min="10" max="3600"> seconds
+                <label>Location:</label>
+                <select id="location">
+                    <option value="us">United States</option>
+                    <option value="eu">Europe</option>
+                    <option value="asia">Asia Pacific</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="header">
+            <div class="nav">
+                <div class="logo">SmartCommerce</div>
+                <div class="user-info">
+                    <span id="userType">New Visitor</span>
+                    <span class="segment-indicator" id="segmentBadge">NEW</span>
+                </div>
+            </div>
+            <div class="hero">
+                <h1 id="heroTitle">Welcome to SmartCommerce</h1>
+                <p id="heroSubtitle">Discover amazing products tailored just for you</p>
+                <button class="cta-button" id="mainCTA" onclick="trackConversion()">Start Shopping</button>
+            </div>
+        </div>
+
+        <div class="content-grid" id="contentGrid">
+            <!-- Dynamic content will be inserted here -->
+        </div>
+
+        <div class="analytics-panel">
+            <h3>📊 Real-time Customer Analytics</h3>
+            <div class="analytics-grid">
+                <div class="metric">
+                    <div class="metric-value" id="totalVisitors">1,247</div>
+                    <div class="metric-label">Total Visitors</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="conversionRate">3.2%</div>
+                    <div class="metric-label">Conversion Rate</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="avgSessionTime">4:32</div>
+                    <div class="metric-label">Avg Session Time</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="segmentCount">4</div>
+                    <div class="metric-label">Active Segments</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Customer Segmentation Engine
+        class CustomerSegmentation {
+            constructor() {
+                this.currentSegment = 'new';
+                this.userBehavior = {
+                    pageViews: 1,
+                    timeOnSite: 30,
+                    location: 'us',
+                    conversions: 0,
+                    lastVisit: new Date()
+                };
+                this.segments = this.initializeSegments();
+                this.analytics = {
+                    totalVisitors: 1247,
+                    conversionsBySegment: { new: 42, returning: 78, vip: 156, enterprise: 89 }
+                };
+            }
+
+            initializeSegments() {
+                return {
+                    new: {
+                        name: 'New Visitor',
+                        badge: 'NEW',
+                        badgeClass: 'segment-new',
+                        hero: {
+                            title: 'Welcome to SmartCommerce',
+                            subtitle: 'Discover amazing products with our new customer discount',
+                            cta: 'Get 20% Off First Order'
+                        },
+                        content: [
+                            {
+                                title: '🎁 New Customer Special',
+                                description: 'Get 20% off your first order plus free shipping on orders over $50.',
+                                cta: 'Claim Discount'
+                            },
+                            {
+                                title: '📱 Product Tour',
+                                description: 'Take a guided tour of our most popular products and features.',
+                                cta: 'Start Tour'
+                            },
+                            {
+                                title: '💬 Live Chat Support',
+                                description: 'Have questions? Our friendly support team is here to help you get started.',
+                                cta: 'Chat Now'
+                            }
+                        ]
+                    },
+                    returning: {
+                        name: 'Returning Customer',
+                        badge: 'RETURNING',
+                        badgeClass: 'segment-returning',
+                        hero: {
+                            title: 'Welcome Back!',
+                            subtitle: 'Check out what\'s new since your last visit',
+                            cta: 'See New Arrivals'
+                        },
+                        content: [
+                            {
+                                title: '🆕 Recently Added',
+                                description: 'New products added since your last visit that match your interests.',
+                                cta: 'Browse New Items'
+                            },
+                            {
+                                title: '❤️ Your Wishlist',
+                                description: 'Items you saved are now on sale! Limited time offer.',
+                                cta: 'View Wishlist'
+                            },
+                            {
+                                title: '🔄 Reorder Favorites',
+                                description: 'Quickly reorder items from your previous purchases.',
+                                cta: 'Quick Reorder'
+                            }
+                        ]
+                    },
+                    vip: {
+                        name: 'VIP Customer',
+                        badge: 'VIP',
+                        badgeClass: 'segment-vip',
+                        hero: {
+                            title: 'VIP Exclusive Access',
+                            subtitle: 'Premium products and early access just for you',
+                            cta: 'Shop VIP Collection'
+                        },
+                        content: [
+                            {
+                                title: '👑 VIP Early Access',
+                                description: 'Be the first to shop our new premium collection before public release.',
+                                cta: 'Shop Early Access'
+                            },
+                            {
+                                title: '🚚 Priority Shipping',
+                                description: 'Free express shipping on all orders with VIP priority handling.',
+                                cta: 'Learn More'
+                            },
+                            {
+                                title: '🎯 Personal Shopper',
+                                description: 'Get personalized recommendations from our expert style consultants.',
+                                cta: 'Book Consultation'
+                            }
+                        ]
+                    },
+                    enterprise: {
+                        name: 'Enterprise Client',
+                        badge: 'ENTERPRISE',
+                        badgeClass: 'segment-enterprise',
+                        hero: {
+                            title: 'Enterprise Solutions',
+                            subtitle: 'Scalable solutions for your business needs',
+                            cta: 'Contact Sales Team'
+                        },
+                        content: [
+                            {
+                                title: '🏢 Bulk Ordering',
+                                description: 'Volume discounts and streamlined procurement for enterprise clients.',
+                                cta: 'Get Quote'
+                            },
+                            {
+                                title: '🔧 Custom Integration',
+                                description: 'API access and custom integrations for your business systems.',
+                                cta: 'View API Docs'
+                            },
+                            {
+                                title: '📈 Analytics Dashboard',
+                                description: 'Detailed reporting and analytics for your organization\'s purchases.',
+                                cta: 'Access Dashboard'
+                            }
+                        ]
+                    }
+                };
+            }
+
+            // Analyze user behavior and determine segment
+            analyzeUserBehavior() {
+                const { pageViews, timeOnSite, conversions } = this.userBehavior;
+                
+                // Enterprise detection (high page views, long sessions)
+                if (pageViews > 15 && timeOnSite > 300) {
+                    return 'enterprise';
+                }
+                
+                // VIP detection (multiple conversions or high engagement)
+                if (conversions > 2 || (pageViews > 8 && timeOnSite > 180)) {
+                    return 'vip';
+                }
+                
+                // Returning customer (moderate engagement)
+                if (pageViews > 3 || timeOnSite > 120) {
+                    return 'returning';
+                }
+                
+                // Default to new visitor
+                return 'new';
+            }
+
+            // Update user behavior metrics
+            updateBehavior(pageViews, timeOnSite, location) {
+                this.userBehavior.pageViews = pageViews;
+                this.userBehavior.timeOnSite = timeOnSite;
+                this.userBehavior.location = location;
+                
+                // Auto-segment based on behavior
+                this.currentSegment = this.analyzeUserBehavior();
+            }
+
+            // Get personalized content for current segment
+            getPersonalizedContent() {
+                return this.segments[this.currentSegment];
+            }
+
+            // Track conversion events
+            trackConversion() {
+                this.userBehavior.conversions++;
+                this.analytics.conversionsBySegment[this.currentSegment]++;
+                this.updateAnalytics();
+                
+                // Show conversion message
+                alert(`Conversion tracked for ${this.currentSegment} segment! 🎉`);
+            }
+
+            // Update analytics display
+            updateAnalytics() {
+                const totalConversions = Object.values(this.analytics.conversionsBySegment)
+                    .reduce((sum, conv) => sum + conv, 0);
+                const conversionRate = ((totalConversions / this.analytics.totalVisitors) * 100).toFixed(1);
+                
+                document.getElementById('conversionRate').textContent = conversionRate + '%';
+                
+                // Simulate real-time visitor updates
+                this.analytics.totalVisitors += Math.floor(Math.random() * 3);
+                document.getElementById('totalVisitors').textContent = this.analytics.totalVisitors.toLocaleString();
+            }
+
+            // Render the webpage based on current segment
+            render() {
+                const segment = this.getPersonalizedContent();
+                
+                // Update user info
+                document.getElementById('userType').textContent = segment.name;
+                const badge = document.getElementById('segmentBadge');
+                badge.textContent = segment.badge;
+                badge.className = `segment-indicator ${segment.badgeClass}`;
+                
+                // Update hero section
+                document.getElementById('heroTitle').textContent = segment.hero.title;
+                document.getElementById('heroSubtitle').textContent = segment.hero.subtitle;
+                document.getElementById('mainCTA').textContent = segment.hero.cta;
+                
+                // Update content grid
+                const contentGrid = document.getElementById('contentGrid');
+                contentGrid.innerHTML = '';
+                
+                segment.content.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                        <button class="cta-button" onclick="trackInteraction('${item.title}')">${item.cta}</button>
+                    `;
+                    contentGrid.appendChild(card);
+                });
+                
+                this.updateAnalytics();
+            }
+        }
+
+        // Initialize segmentation system
+        const segmentationEngine = new CustomerSegmentation();
+
+        // Track user interactions
+        function trackInteraction(action) {
+            console.log(`Interaction tracked: ${action} - Segment: ${segmentationEngine.currentSegment}`);
+            segmentationEngine.userBehavior.pageViews++;
+            
+            // Show interaction feedback
+            const feedback = document.createElement('div');
+            feedback.style.cssText = `
+                position: fixed; top: 20px; right: 20px; 
+                background: #4caf50; color: white; 
+                padding: 10px 20px; border-radius: 8px; 
+                z-index: 1000; animation: slideIn 0.3s ease;
+            `;
+            feedback.textContent = `Tracked: ${action}`;
+            document.body.appendChild(feedback);
+            
+            setTimeout(() => feedback.remove(), 2000);
+        }
+
+        // Track conversions
+        function trackConversion() {
+            segmentationEngine.trackConversion();
+        }
+
+        // Manual segmentation update
+        function updateSegmentation() {
+            const customerType = document.getElementById('customerType').value;
+            const pageViews = parseInt(document.getElementById('pageViews').value);
+            const timeOnSite = parseInt(document.getElementById('timeOnSite').value);
+            const location = document.getElementById('location').value;
+            
+            // Update behavior metrics
+            segmentationEngine.updateBehavior(pageViews, timeOnSite, location);
+            
+            // Override with manual selection if different from auto-detected
+            if (customerType !== segmentationEngine.currentSegment) {
+                segmentationEngine.currentSegment = customerType;
+            }
+            
+            // Re-render the page
+            segmentationEngine.render();
+        }
+
+        // Simulate real-time behavior tracking
+        function simulateUserActivity() {
+            // Randomly update page views
+            segmentationEngine.userBehavior.pageViews += Math.random() > 0.7 ? 1 : 0;
+            
+            // Update time on site
+            segmentationEngine.userBehavior.timeOnSite += 10;
+            
+            // Check if segment should change based on behavior
+            const newSegment = segmentationEngine.analyzeUserBehavior();
+            if (newSegment !== segmentationEngine.currentSegment) {
+                segmentationEngine.currentSegment = newSegment;
+                segmentationEngine.render();
+            }
+            
+            // Update session time display
+            const minutes = Math.floor(segmentationEngine.userBehavior.timeOnSite / 60);
+            const seconds = segmentationEngine.userBehavior.timeOnSite % 60;
+            document.getElementById('avgSessionTime').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Add CSS animation for feedback
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            segmentationEngine.render();
+            
+            // Start real-time simulation
+            setInterval(simulateUserActivity, 5000);
+            
+            // Track page engagement
+            let startTime = Date.now();
+            window.addEventListener('beforeunload', function() {
+                const sessionTime = Math.floor((Date.now() - startTime) / 1000);
+                segmentationEngine.userBehavior.timeOnSite = sessionTime;
+            });
+        });
+
+        // A/B Testing Framework
+        class ABTesting {
+            constructor() {
+                this.tests = {
+                    'hero_cta_color': ['blue', 'green', 'purple'],
+                    'hero_message_tone': ['friendly', 'professional', 'urgent'],
+                    'layout_style': ['grid', 'list', 'carousel']
+                };
+                this.activeTests = {};
+            }
+
+            getVariant(testName) {
+                if (!this.activeTests[testName]) {
+                    const variants = this.tests[testName];
+                    this.activeTests[testName] = variants[Math.floor(Math.random() * variants.length)];
+                }
+                return this.activeTests[testName];
+            }
+
+            trackTestInteraction(testName, variant, action) {
+                console.log(`A/B Test: ${testName} - Variant: ${variant} - Action: ${action}`);
+            }
+        }
+
+        const abTesting = new ABTesting();
+
+        // Advanced Personalization Engine
+        class PersonalizationEngine {
+            constructor() {
+                this.preferences = {
+                    colors: ['blue', 'purple', 'green', 'orange'],
+                    categories: ['electronics', 'fashion', 'home', 'sports'],
+                    priceRange: ['budget', 'mid', 'premium', 'luxury']
+                };
+            }
+
+            getRecommendations(segment) {
+                const recommendations = {
+                    new: ['Starter Bundle', 'Popular Items', 'Best Sellers'],
+                    returning: ['Related Products', 'Recently Viewed', 'Back in Stock'],
+                    vip: ['Premium Collection', 'Limited Edition', 'Exclusive Previews'],
+                    enterprise: ['Volume Packages', 'Custom Solutions', 'Enterprise Tools']
+                };
+                return recommendations[segment] || recommendations.new;
+            }
+
+            personalizeExperience(segment, userBehavior) {
+                const recommendations = this.getRecommendations(segment);
+                return {
+                    recommendations,
+                    priority: segment === 'vip' || segment === 'enterprise' ? 'high' : 'standard',
+                    showPersonalizedOffers: userBehavior.pageViews > 3
+                };
+            }
+        }
+
+        const personalization = new PersonalizationEngine();
+
+        // Initialize all systems
+        console.log('Customer Segmentation System Initialized');
+        console.log('Available segments:', Object.keys(segmentationEngine.segments));
+        console.log('A/B testing framework ready');
+        console.log('Personalization engine active');
+    </script>
+</body>
+</html>
